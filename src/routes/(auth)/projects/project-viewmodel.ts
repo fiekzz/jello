@@ -94,11 +94,12 @@ class ProjectViewModel {
         );
     }
 
-    async fetchProjectById(projectId: string): Promise<Projects | null> {
+    async fetchProjectById(projectId: string, ownerId: string): Promise<Projects | null> {
 
         const project = await prisma.projects.findUnique({
             where: {
-                uuid: projectId
+                uuid: projectId,
+                ownerId
             }
         });
 
