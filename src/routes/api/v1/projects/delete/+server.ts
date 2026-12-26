@@ -32,11 +32,16 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 
         const { projectId } = parsedBody.data;
 
-        await prisma.projects.delete({
+        const { count } = await prisma.projects.deleteMany({
             where: {
-                uuid: projectId
+                uuid: projectId,
+                ownerId: locals.user.userId
             }
         })
+
+        if (count === 0) {
+            return new FailResponse('Project not found', 404).send();
+        }
 
         return new SuccessResponse(null, 'Project deleted successfully', 200).send();
 
